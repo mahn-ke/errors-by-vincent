@@ -27,7 +27,7 @@ services:
   web:
     # GlitchTip runs one process that serves HTTP and consumes the task queue;
     # the image no longer supports a dedicated worker
-    image: glitchtip/glitchtip:latest@sha256:274526c96b3d22b15f3895dd23072617a3b78ba10cd56b2bc0b9aacfd4ddef5c
+    image: glitchtip/glitchtip:latest@sha256:c25e1eb4cfdab78e58a9a32e6a91e2ba883151c3424ae82673b275318436150a
     depends_on: *default-depends_on
     ports:
       - "8003:8000"
@@ -36,7 +36,7 @@ services:
     volumes:
       - uploads:/code/uploads
   migrate:
-    image: glitchtip/glitchtip:latest@sha256:274526c96b3d22b15f3895dd23072617a3b78ba10cd56b2bc0b9aacfd4ddef5c
+    image: glitchtip/glitchtip:latest@sha256:c25e1eb4cfdab78e58a9a32e6a91e2ba883151c3424ae82673b275318436150a
     depends_on: *default-depends_on
     command: ./bin/run-migrate.sh
     environment: *default-environment
